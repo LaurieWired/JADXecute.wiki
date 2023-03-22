@@ -12,7 +12,27 @@ After clicking, the JADXecute popup will appear:
 
 Once you've written your code, hit run and you should either see successful console output or the list of code compilation errors that Java encountered when compiling your jadx-scripting code.
 
-### Simple Template
+## Scripting Code Structure
+In order for JADXecute to be able to execute your dynamic code, you *must* declare your class with:
+```
+public static String userCodeMain(MainWindow mainWindow)
+```
+
+Also, don't forget to include any imports you need as you normally would in Java code!
+
+## Printing to the "Console"
+If you would like to print values to the console window, you must append them to the string value that is returned by the "userCodeMain" function in the JADXecute window. In all of the sample code, this string is named jadxecuteOutput. After your code has successfully run, the console displays the final value of this string. Optionally, you could also create a logger object for the class if you would prefer to print values to the JADX Log Viewer.
+
+## Handling Errors
+If your code has a compiler error, the console will display the Java error message:
+![image](https://user-images.githubusercontent.com/123765654/226814457-7359e194-0043-4016-b364-d35d02c2c25a.png)
+
+Additionally, if your program fails during execution, the stack trace is printed to the console.
+
+## Importing a Java File
+As an alternative, JADXecute allows you to import your own Java file. To do so, simply hit the "Browse" button and select the Java file of your choice. The code in the "Java Input" section will be updated accordingly. Don't forget to hit "Run" still once you're ready to run your script.
+
+## Simple Template
 If you are already comfortable with the JADX API, simply start with the following template and add code as you normally would to call the JADX API methods.
 
 ```
@@ -30,10 +50,10 @@ public class UserCodeClass {
 ```
 
 ## Code Examples
-
-Find many more examples inside jadx.gui.JadxWrapper or in the JADX API classes! Use the following code as an example for initializing and using the JadxWrapper class:
+Use the below examples to get some ideas for starting your JADXecute coding. Keep an eye out for comments in the code labeled "Update here" for locations where you need to edit the code to match your method or class names. All these examples can be modified and expanded upon.
 
 ### JadxWrapper example
+Find many more examples inside jadx.gui.JadxWrapper or in the JADX API classes! Use the following code as an example for initializing and using the JadxWrapper class:
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.gui.JadxWrapper;
@@ -291,7 +311,7 @@ public class UserCodeClass {
 ```
 
 ### Insert a new instruction comment
-Note: This is based on the smali index of the instruction, but will appear in the Java code. The smali index for the method starts from 0 as the first instruction.
+Note: This is based on the smali index of the instruction, but will appear in the Java code. The smali index for the method starts from 0 as the first instruction. Select a blank line in the smali code within your corresponding Java line number to have the comment appear in the decompilation.
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
