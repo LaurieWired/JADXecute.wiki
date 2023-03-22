@@ -1,14 +1,14 @@
-# Opening JADXecute
+# JADXecute Overview
 
-JADXecute is a plugin built into the latest release of JADX. To run, simply download the release from this repository and run as you normally would! Once JADX is open, find the coffee cup icon on the top left and click it.
+JADXecute is a plugin integrated into the latest version of JADX. To use, simply download the release from this repository and execute it as usual. Once JADX is open, locate the coffee cup icon in the top left corner and click it.
 
 ![image](https://user-images.githubusercontent.com/123765654/226812458-9c21a456-bba7-45f2-839b-560c11351570.png)
 
-After clicking, the JADXecute popup will appear:
+Upon clicking, the JADXecute dialog will appear:
 
 ![image](https://user-images.githubusercontent.com/123765654/226812578-732af3d2-41ed-47f1-9b5a-a65bda07b1ad.png)
 
-# Running code with JADXecute
+# Executing Code with JADXecute
 
 Once you've written your code, hit run and you should either see successful console output or the list of code compilation errors that Java encountered when compiling your jadx-scripting code.
 
@@ -20,8 +20,8 @@ public static String userCodeMain(MainWindow mainWindow)
 
 Also, don't forget to include any imports you need as you normally would in Java code!
 
-## Printing to the "Console"
-If you would like to print values to the console window, you must append them to the string value that is returned by the "userCodeMain" function in the JADXecute window. In all of the sample code, this string is named jadxecuteOutput. After your code has successfully run, the console displays the final value of this string. Optionally, you could also create a logger object for the class if you would prefer to print values to the JADX Log Viewer.
+## Console Output 
+To print values to the console window, you must append them to the string value that is returned by the "userCodeMain" function in the JADXecute window. In the sample code, this string is named jadxecuteOutput. After your code has successfully run, the console displays the final value of this string. Optionally, you could also create a logger object for the class if you would prefer to print values to the JADX Log Viewer.
 
 ## Handling Errors
 If your code has a compiler error, the console will display the Java error message:
@@ -30,10 +30,11 @@ If your code has a compiler error, the console will display the Java error messa
 Additionally, if your program fails during execution, the stack trace is printed to the console.
 
 ## Importing a Java File
-As an alternative, JADXecute allows you to import your own Java file. To do so, simply hit the "Browse" button and select the Java file of your choice. The code in the "Java Input" section will be updated accordingly. Don't forget to hit "Run" still once you're ready to run your script.
+Alternatively, JADXecute allows you to import your own Java file. To do so, click the "Browse" button and select the desired Java file. The code in the "Java Input" section will update accordingly. Remember to click "Run" once you are ready to execute your script.
 
-## Simple Template
-If you are already comfortable with the JADX API, simply start with the following template and add code as you normally would to call the JADX API methods.
+## Basic Template
+If you are already familiar with the JADX API, start with the following template and add code as you normally would to call JADX API methods:
+
 
 ```
 import jadx.gui.ui.MainWindow;
@@ -50,7 +51,7 @@ public class UserCodeClass {
 ```
 
 ## Code Examples
-Use the below examples to get some ideas for starting your JADXecute coding. Keep an eye out for comments in the code labeled "Update here" for locations where you need to edit the code to match your method or class names. All these examples can be modified and expanded upon.
+Utilize the examples below as a starting point for your JADXecute coding. Look for comments labeled "Update here" in the code to identify locations where you should edit the code to match your method or class names. All these examples can be modified and expanded upon.
 
 ### JadxWrapper example
 Find many more examples inside jadx.gui.JadxWrapper or in the JADX API classes! Use the following code as an example for initializing and using the JadxWrapper class:
