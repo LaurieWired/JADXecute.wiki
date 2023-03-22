@@ -50,10 +50,10 @@ public class UserCodeClass {
 }
 ```
 
-## Code Examples
+# Code Examples
 Utilize the examples below as a starting point for your JADXecute coding. Look for comments labeled "Update here" in the code to identify locations where you should edit the code to match your method or class names. All these examples can be modified and expanded upon.
 
-### JadxWrapper example
+## JadxWrapper example
 Find many more examples inside jadx.gui.JadxWrapper or in the JADX API classes! Use the following code as an example for initializing and using the JadxWrapper class:
 ```
 import jadx.gui.ui.MainWindow;
@@ -76,7 +76,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print all class names
+## Print all class names
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -99,7 +99,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print all method names
+## Print all method names
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -139,7 +139,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print all field names
+## Print all field names
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -179,7 +179,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print classes inheriting from class
+## Print classes inheriting from class
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -212,7 +212,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print classes containing substring
+## Print classes containing substring
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -240,7 +240,7 @@ public class UserCodeClass {
 }
 ```
 
-### Rename a class
+## Rename a class
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -277,7 +277,7 @@ public class UserCodeClass {
 }
 ```
 
-### Print Java code in a class
+## Print Java code in a class
 ```
 import jadx.gui.ui.MainWindow;
 import jadx.core.dex.nodes.ClassNode;
@@ -311,7 +311,7 @@ public class UserCodeClass {
 }
 ```
 
-### Insert a new instruction comment
+## Insert a new instruction comment
 Note: This is based on the smali index of the instruction, but will appear in the Java code. The smali index for the method starts from 0 as the first instruction. Select a blank line in the smali code within your corresponding Java line number to have the comment appear in the decompilation.
 ```
 import jadx.gui.ui.MainWindow;
