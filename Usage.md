@@ -322,42 +322,44 @@ import java.util.List;
 import jadx.gui.plugins.jadxecute.AddCommentHelper;
 
 public class UserCodeClass {
-    public static String userCodeMain(MainWindow mainWindow) {
-        String jadxecuteOutput = "";
-        ClassNode selectedClassNode = null;
-        MethodNode selectedMethodNode = null;
-        String searchClassName = "exampleClassName"; // Update this
-        String searchMethodName = "exampleMethodName"; // Update this
-        String commentToAdd = "This is a new comment!"; // Update this
-        int smaliInstructionIndex = 0; // Update this
-        
-        // Add all strings to the jadxecute output to be printed
-        RootNode root = mainWindow.getWrapper().getDecompiler().getRoot();
-        List<ClassNode> classes = root.getClasses();
-        for (ClassNode cls : classes) {
-            if (cls.getFullName().contains(searchClassName)) {
-                jadxecuteOutput += "Found class: " + cls.getFullName() + "\n";
-                selectedClassNode = cls;
-            }
-        }
-        
-        if (selectedClassNode != null) {
-            for (MethodNode method : selectedClassNode.getMethods()) {
-                if (method.getAlias().(searchMethodName)) {
-                    jadxecuteOutput += "Found method: " + method.getAlias() + "\n";
-                    selectedMethodNode = method;
-                }
-            }
-            
-            // Add the comment if the method was found
-            AddCommentHelper addCommentHelper = new AddCommentHelper(mainWindow, selectedMethodNode.getJavaNode());
-            jadxecuteOutput += addCommentHelper.addInstructionComment(commentToAdd, smaliInstructionIndex);
-            
-        } else {
-            jadxecuteOutput += "Could not find class " + searchClassName;
-        }
+	public static String userCodeMain(MainWindow mainWindow) {
+		String jadxecuteOutput = "";
+		ClassNode selectedClassNode = null;
+		MethodNode selectedMethodNode = null;
+		String searchClassName = "exampleClassName"; // Update this
+		String searchMethodName = "exampleMethodName"; // Update this
+		String commentToAdd = "This is a new comment!"; // Update this
+		int smaliInstructionIndex = 0; // Update this
+		
+		// Add all strings to the jadxecute output to be printed
+		RootNode root = mainWindow.getWrapper().getDecompiler().getRoot();
+		List<ClassNode> classes = root.getClasses();
+		for (ClassNode cls : classes) {
+			if (cls.getFullName().contains(searchClassName)) {
+				jadxecuteOutput += "Found class: " + cls.getFullName() + "\n";
+				selectedClassNode = cls;
+			}
+		}
+		
+		if (selectedClassNode != null) {
+			for (MethodNode method : selectedClassNode.getMethods()) {
+				if (method.getAlias().contains(searchMethodName)) {
+					jadxecuteOutput += "Found method: " + method.getAlias() + "\n";
+					selectedMethodNode = method;
+				}
+			}
+			
+			// Add the comment if the method was found
+			if (selectedMethodNode != null) {
+				AddCommentHelper addCommentHelper = new AddCommentHelper(mainWindow, selectedMethodNode.getJavaNode());
+				jadxecuteOutput += addCommentHelper.addInstructionComment(commentToAdd, smaliInstructionIndex);
+			}
+			
+		} else {
+			jadxecuteOutput += "Could not find class " + searchClassName;
+		}
 
-        return jadxecuteOutput;
-    }
+		return jadxecuteOutput;
+	}
 }
 ```
